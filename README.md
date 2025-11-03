@@ -35,6 +35,42 @@ Fájl ellenőrzéséhez használd a `--file` kapcsolót:
 python spellcheck_hu.py --file szoveg.txt
 ```
 
+## 444.hu grammatikai hibák keresése
+
+A `444.py` szkript a 444.hu aktuális cikkein futtat nyelvhelyességi ellenőrzést. Kilistázza a talált hibákat, a teljes mondatot, a szabály leírását és – ha van – a szabályhoz tartozó hivatkozást. Igény esetén a talált hibák HTML formátumú e-mailben is kiküldhetők egy Gmail-fiókból.
+
+### Alap használat
+
+```
+python 444.py --max-articles 5 --max-errors 50
+```
+
+### E-mail küldés beállítása
+
+1. Hozz létre egy [Gmail alkalmazás jelszót](https://support.google.com/accounts/answer/185833) az általad használt fiókhoz.
+2. Állítsd be az alábbi környezeti változókat:
+
+   ```bash
+   export GMAIL_USERNAME="sajat-felhasznalo@gmail.com"
+   export GMAIL_APP_PASSWORD="alkalmazas-jelszo"
+   export GRAMMAR_REPORT_RECIPIENTS="cimzett1@example.com,cimzett2@example.com"
+   ```
+
+3. Futtasd a szkriptet a `--send-email` kapcsolóval:
+
+   ```bash
+   python 444.py --send-email
+   ```
+
+   Az e-mail HTML formátumban tartalmazza a hibák listáját, a hivatkozásokat és a teljes mondatot is.
+
+### Opciók
+
+- `--max-articles`: hány friss cikket dolgozzon fel a program (alapértelmezés: 5).
+- `--max-errors`: legfeljebb hány hibát jelenítsen meg összesítve (alapértelmezés: 50).
+- `--recipients`: vesszővel elválasztott lista további e-mail címekről. Ha nincs megadva, a `GRAMMAR_REPORT_RECIPIENTS` környezeti változóban megadott címeket használja a program.
+- `--gmail-user` / `--gmail-app-password`: felülírják a környezeti változókat a Gmail bejelentkezési adatokhoz.
+
 ## Megjegyzés
 
 - A `language_tool_python` alapértelmezetten a LanguageTool távoli szolgáltatását használja, így internetkapcsolatra szükség lehet az első futtatáskor vagy a szabályok frissítésekor.
