@@ -70,26 +70,16 @@ def _iter_text(args: argparse.Namespace) -> Iterable[str]:
 
 
 def _create_tool():
-    for code in ("hu-HU", "hu"):
+    try:
+        return language_tool_python.LanguageTool("hu")
+    except (RequestException, LanguageToolError):
         try:
-            return language_tool_python.LanguageTool(code)
-        except (RequestException, LanguageToolError, ValueError, KeyError):
-            continue
+            return language_tool_python.LanguageToolPublicAPI("hu")
         except Exception:
-            continue
-
-    for code in ("hu-HU", "hu"):
-        try:
-            return language_tool_python.LanguageToolPublicAPI(code)
-        except (RequestException, LanguageToolError, ValueError, KeyError):
-            continue
-        except Exception:
-            continue
-
-    print(
-        "A LanguageTool szolgáltatás nem érhető el, lokális szólista alapú ellenőrzőt használunk."
-    )
-    return LocalSpellChecker()
+            print(
+                "A LanguageTool szolgáltatás nem érhető el, lokális szólista alapú ellenőrzőt használunk."
+            )
+            return LocalSpellChecker()
 
 
 def _check_text(tool, text: str) -> list[SimpleMatch]:
