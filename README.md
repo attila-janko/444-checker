@@ -69,7 +69,7 @@ python 444.py --max-articles 5 --max-errors 50
 - `--max-articles`: hány friss cikket dolgozzon fel a program (alapértelmezés: 5).
 - `--max-errors`: legfeljebb hány hibát jelenítsen meg összesítve (alapértelmezés: 50).
 - `--recipients`: vesszővel elválasztott lista további e-mail címekről. Ha nincs megadva, a `GRAMMAR_REPORT_RECIPIENTS` környezeti változóban megadott címeket használja a program.
-- `--gmail-user` / `--gmail-app-password`: felülírják a környezeti változókat a Gmail bejelentkezési adatokhoz.
+- `--gmail-user`: felülírja a `GMAIL_USERNAME` környezeti változót. A jelszó kizárólag a `GMAIL_APP_PASSWORD` környezeti változóból olvasható, így nem kerül a parancssori előzményekbe vagy a folyamatlistába.
 
 ## Megjegyzés
 

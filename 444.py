@@ -202,10 +202,6 @@ def parse_arguments(argv: Optional[List[str]] = None) -> argparse.Namespace:
         "--gmail-user",
         help="Gmail felhasználó (alapértelmezés: GMAIL_USERNAME környezeti változó).",
     )
-    parser.add_argument(
-        "--gmail-app-password",
-        help="Gmail alkalmazás jelszó (alapértelmezés: GMAIL_APP_PASSWORD környezeti változó).",
-    )
     return parser.parse_args(argv)
 
 
@@ -266,7 +262,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.send_email:
         recipients = resolve_recipients(args.recipients)
         gmail_user = args.gmail_user or os.getenv("GMAIL_USERNAME")
-        gmail_password = args.gmail_app_password or os.getenv("GMAIL_APP_PASSWORD")
+        gmail_password = os.getenv("GMAIL_APP_PASSWORD")
 
         if not gmail_user or not gmail_password:
             print("Hiányoznak a Gmail bejelentkezési adatok (GMAIL_USERNAME és GMAIL_APP_PASSWORD).")
